@@ -1,0 +1,3 @@
+package com.hindengine.editor
+
+object HTerrainNormals {fun fromHeightmap(w:Int,h:Int,values:FloatArray,cell:Float=1f):FloatArray{require(w>=2&&h>=2&&values.size==w*h&&cell>0);val out=FloatArray(w*h*3);for(z in 0 until h)for(x in 0 until w){val xl=(x-1).coerceAtLeast(0);val xr=(x+1).coerceAtMost(w-1);val zd=(z-1).coerceAtLeast(0);val zu=(z+1).coerceAtMost(h-1);val dx=(values[z*w+xr]-values[z*w+xl])/((xr-xl)*cell).coerceAtLeast(1f);val dz=(values[zu*w+x]-values[zd*w+x])/((zu-zd)*cell).coerceAtLeast(1f);val n=HVec3(-dx,1f,-dz).normalized();val i=(z*w+x)*3;out[i]=n.x;out[i+1]=n.y;out[i+2]=n.z};return out}}

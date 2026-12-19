@@ -1,0 +1,11 @@
+HIND ENGINE phases 104-109
+Command: ./scripts_run_core_tests.sh
+Result: PASS: 6 core integration tests
+Coverage:
+- Module dependency ordering and cycle detection
+- Fixed-step accumulator and frame-step cap
+- Resource cache budget, reference counting and eviction
+- Project directory audit
+- Scene data integrity checks
+- Generic undo/redo history
+Note: This is a pure Kotlin test run. It is not an Android Gradle build and does not validate Android UI or GPU execution.

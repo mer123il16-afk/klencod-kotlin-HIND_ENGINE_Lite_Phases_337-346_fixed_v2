@@ -1,0 +1,3 @@
+package com.hindengine.editor
+
+class HTerrainHeightmap(val width:Int,val height:Int,private val samples:FloatArray){init{require(width>=2&&height>=2&&samples.size==width*height&&samples.all{it.isFinite()})};operator fun get(x:Int,z:Int)=samples[z.coerceIn(0,height-1)*width+x.coerceIn(0,width-1)];fun sample(u:Float,v:Float):Float{val x=u.coerceIn(0f,1f)*(width-1);val z=v.coerceIn(0f,1f)*(height-1);val x0=x.toInt();val z0=z.toInt();val x1=(x0+1).coerceAtMost(width-1);val z1=(z0+1).coerceAtMost(height-1);val a=this[x0,z0]*(1-(x-x0))+this[x1,z0]*(x-x0);val b=this[x0,z1]*(1-(x-x0))+this[x1,z1]*(x-x0);return a*(1-(z-z0))+b*(z-z0)};fun copySamples()=samples.copyOf()}

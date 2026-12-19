@@ -1,0 +1,3 @@
+package com.hindengine.editor
+
+class SpatialGrid<T>(private val cellSize:Float) { init { require(cellSize>0&&cellSize.isFinite()) }; private val cells=mutableMapOf<Triple<Int,Int,Int>,MutableSet<T>>(); private fun key(x:Float,y:Float,z:Float)=Triple(kotlin.math.floor(x/cellSize).toInt(),kotlin.math.floor(y/cellSize).toInt(),kotlin.math.floor(z/cellSize).toInt()); fun insert(item:T,x:Float,y:Float,z:Float){cells.getOrPut(key(x,y,z)){linkedSetOf()}.add(item)}; fun query(x:Float,y:Float,z:Float,radius:Int=1):Set<T>{require(radius>=0);val c=key(x,y,z);val out=linkedSetOf<T>();for(dx in -radius..radius)for(dy in -radius..radius)for(dz in -radius..radius)out+=cells[Triple(c.first+dx,c.second+dy,c.third+dz)].orEmpty();return out}; fun clear()=cells.clear() }

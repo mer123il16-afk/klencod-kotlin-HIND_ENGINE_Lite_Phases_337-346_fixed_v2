@@ -1,0 +1,4 @@
+package com.hindengine.editor
+
+data class HPrefabEntity(val id:String,val name:String,val position:HVec3=HVec3(0f,0f,0f),val rotation:HVec3=HVec3(0f,0f,0f),val scale:HVec3=HVec3(1f,1f,1f),val mesh:String?=null,val material:String?=null,val components:List<String> = emptyList())
+class HPrefabLibrary {private val prefabs=linkedMapOf<String,HPrefabEntity>();fun save(key:String,entity:HPrefabEntity){require(key.isNotBlank());prefabs[key]=entity.copy(components=entity.components.toList())};fun instantiate(key:String,newId:String,newName:String?=null,offset:HVec3=HVec3(0f,0f,0f)):HPrefabEntity{val p=prefabs[key]?:error("Prefab not found: $key");return p.copy(id=newId,name=newName?:p.name,position=p.position+offset,components=p.components.toList())};fun remove(key:String)=prefabs.remove(key)!=null;fun keys()=prefabs.keys.toList()}

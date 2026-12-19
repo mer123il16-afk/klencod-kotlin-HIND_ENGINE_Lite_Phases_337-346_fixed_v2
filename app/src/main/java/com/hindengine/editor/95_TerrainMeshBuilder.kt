@@ -1,0 +1,3 @@
+package com.hindengine.editor
+
+object HTerrainMeshBuilder {fun build(width:Int,depth:Int,heights:FloatArray,cellSize:Float=1f):HMeshData{require(width>=2&&depth>=2&&heights.size==width*depth&&cellSize>0);val pos=FloatArray(width*depth*3);val uv=FloatArray(width*depth*2);for(z in 0 until depth)for(x in 0 until width){val i=z*width+x;pos[i*3]=x*cellSize;pos[i*3+1]=heights[i];pos[i*3+2]=z*cellSize;uv[i*2]=x.toFloat()/(width-1);uv[i*2+1]=z.toFloat()/(depth-1)};val idx=IntArray((width-1)*(depth-1)*6);var k=0;for(z in 0 until depth-1)for(x in 0 until width-1){val a=z*width+x;val b=a+1;val c=a+width;val d=c+1;idx[k++]=a;idx[k++]=c;idx[k++]=b;idx[k++]=b;idx[k++]=c;idx[k++]=d};return HMeshData(pos,idx,HMeshProcessing.computeNormals(HMeshData(pos,idx)),uv)}}

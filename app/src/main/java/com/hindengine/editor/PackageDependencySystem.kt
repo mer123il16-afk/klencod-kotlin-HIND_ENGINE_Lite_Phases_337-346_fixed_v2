@@ -1,0 +1,5 @@
+package com.hindengine.editor
+
+data class EnginePackage(val id:String,val version:String,val dependencies:Map<String,String> = emptyMap(),val enabled:Boolean=true)
+data class DependencyIssue(val packageId:String,val dependency:String,val expected:String)
+object PackageDependencySystem {fun validate(packages:List<EnginePackage>):List<DependencyIssue>{val byId=packages.associateBy{it.id};val issues=mutableListOf<DependencyIssue>();for(p in packages.filter{it.enabled})for((dep,version) in p.dependencies){val found=byId[dep];if(found==null||!found.enabled||found.version!=version)issues+=DependencyIssue(p.id,dep,version)};return issues};fun topological(packages:List<EnginePackage>):List<EnginePackage>{val enabled=packages.filter{it.enabled}.associateBy{it.id};val result=mutableListOf<EnginePackage>();val visiting=mutableSetOf<String>();val visited=mutableSetOf<String>();fun visit(id:String){if(id in visited)return;require(id !in visiting){"دورة اعتماد بين الحزم"};val p=enabled[id]?:return;visiting+=id;p.dependencies.keys.forEach(::visit);visiting-=id;visited+=id;result+=p};enabled.keys.forEach(::visit);return result}}

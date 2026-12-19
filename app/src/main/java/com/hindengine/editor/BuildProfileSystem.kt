@@ -1,0 +1,5 @@
+package com.hindengine.editor
+
+data class AndroidBuildProfile(val applicationId:String="com.example.game",val versionCode:Int=1,val versionName:String="1.0.0",val minSdk:Int=26,val targetSdk:Int=34,val abiFilters:Set<String> = setOf("arm64-v8a","armeabi-v7a"),val debug:Boolean=false)
+data class BuildCheck(val valid:Boolean,val errors:List<String>,val warnings:List<String>)
+object BuildProfileSystem {fun validate(p:AndroidBuildProfile):BuildCheck {val e=mutableListOf<String>();val w=mutableListOf<String>();if(!p.applicationId.matches(Regex("[A-Za-z][A-Za-z0-9_]*(\\.[A-Za-z][A-Za-z0-9_]*)+")))e+="معرّف التطبيق غير صالح";if(p.versionCode<1)e+="versionCode يجب أن يكون موجباً";if(p.versionName.isBlank())e+="versionName فارغ";if(p.minSdk<21||p.targetSdk<p.minSdk)e+="إعدادات SDK غير متوافقة";if(p.abiFilters.isEmpty())e+="لم يتم تحديد معمارية Android";if("armeabi-v7a" in p.abiFilters)w+="دعم 32-bit قد يزيد حجم APK";if(p.debug)w+="هذا ملف إعداد Debug وليس إصدار نشر";return BuildCheck(e.isEmpty(),e,w)}}

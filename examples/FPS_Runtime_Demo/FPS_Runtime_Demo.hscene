@@ -1,0 +1,29 @@
+{
+  "scene_format": "hind-scene-description",
+  "scene": {
+    "name": "FPS_Runtime_Demo",
+    "environment": { "clear_color": [0.08, 0.10, 0.14, 1.0] }
+  },
+  "objects": [
+    {
+      "name": "Ground",
+      "transform": { "position": [0.0, -0.5, 0.0], "rotation": [0.0, 0.0, 0.0], "scale": [20.0, 1.0, 20.0] },
+      "components": [{"type":"Transform"},{"type":"MeshRenderer"},{"type":"BoxCollider"}],
+      "material": {"color":"#53616B", "metallic":0.0, "roughness":0.9}
+    },
+    {
+      "name": "Player",
+      "transform": { "position": [0.0, 0.0, 0.0], "rotation": [0.0, 0.0, 0.0], "scale": [0.8, 1.8, 0.8] },
+      "components": [{"type":"Transform"},{"type":"PlayerController"},{"type":"RigidBody"},{"type":"BoxCollider"}],
+      "mass": 75.0,
+      "gravity": true,
+      "material": {"color":"#D98232", "metallic":0.0, "roughness":0.7}
+    },
+    {
+      "name": "Crate_A",
+      "transform": { "position": [2.0, 0.0, -3.0], "rotation": [0.0, 15.0, 0.0], "scale": [1.2, 1.2, 1.2] },
+      "components": [{"type":"Transform"},{"type":"MeshRenderer"},{"type":"BoxCollider"}],
+      "material": {"color":"#8A674B", "metallic":0.0, "roughness":0.85}
+    }
+  ]
+}

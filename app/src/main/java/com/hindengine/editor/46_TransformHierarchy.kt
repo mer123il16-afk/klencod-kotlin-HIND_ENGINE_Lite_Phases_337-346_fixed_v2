@@ -1,0 +1,4 @@
+package com.hindengine.editor
+
+data class HTransform(var position:HVec3=HVec3(0f,0f,0f),var rotationDegrees:HVec3=HVec3(0f,0f,0f),var scale:HVec3=HVec3(1f,1f,1f))
+object HTransformMath { fun transformPoint(local:HVec3,t:HTransform):HVec3 { val sx=local.x*t.scale.x; val sy=local.y*t.scale.y; val sz=local.z*t.scale.z; val rx=Math.toRadians(t.rotationDegrees.x.toDouble()); val ry=Math.toRadians(t.rotationDegrees.y.toDouble()); val rz=Math.toRadians(t.rotationDegrees.z.toDouble()); val y1=sy*kotlin.math.cos(rx).toFloat()-sz*kotlin.math.sin(rx).toFloat(); val z1=sy*kotlin.math.sin(rx).toFloat()+sz*kotlin.math.cos(rx).toFloat(); val x2=sx*kotlin.math.cos(ry).toFloat()+z1*kotlin.math.sin(ry).toFloat(); val z2=-sx*kotlin.math.sin(ry).toFloat()+z1*kotlin.math.cos(ry).toFloat(); val x3=x2*kotlin.math.cos(rz).toFloat()-y1*kotlin.math.sin(rz).toFloat(); val y3=x2*kotlin.math.sin(rz).toFloat()+y1*kotlin.math.cos(rz).toFloat(); return HVec3(x3,y3,z2)+t.position } }
